@@ -1,13 +1,37 @@
-"""GoCardless Bank Account Data API client and Beancount importer.
+"""Compatibility shim for the original ``beancount_gocardless`` package name.
 
-Provides a REST API client with Pydantic models and a beangulp importer
-that converts GoCardless transactions into Beancount directives.
+The canonical package is :mod:`beancount_openbanking`; this shim re-exports
+the GoCardless entry points (including the historic ``GoCardLess*``
+spellings) so existing imports keep working.
 """
 
-from importlib.metadata import version
+from __future__ import annotations
 
-from .client import GoCardlessClient
+from beancount_openbanking.providers.gocardless import (
+    GoCardlessProvider as GoCardlessClient,
+)
+
 from .importer import GoCardlessImporter
+from .models import (
+    Account,
+    Balance,
+    BookingStatus,
+    Transaction,
+    TransactionDirection,
+)
 
-__all__ = ["GoCardlessClient", "GoCardlessImporter", "__version__"]
-__version__ = version("beancount-gocardless")
+# Preserve the historic spellings used by the original package.
+GoCardLessImporter = GoCardlessImporter
+GoCardLessClient = GoCardlessClient
+
+__all__ = [
+    "GoCardlessImporter",
+    "GoCardlessClient",
+    "GoCardLessImporter",
+    "GoCardLessClient",
+    "Account",
+    "Balance",
+    "BookingStatus",
+    "Transaction",
+    "TransactionDirection",
+]
